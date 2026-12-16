@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>John Mark &amp; Ailyn Grace</title>
+<meta name="claude:search" content="An interactive mobile wedding invitation. Guests tap a maroon book with a gold border to open it, pull a tassel to unroll a gold scroll with the date, watch a live countdown, add the event to their calendar and get directions. Blush pink, maroon and gold with falling rose petals; like a digital wedding invite or e-card.">
+<meta property="og:title" content="John Mark &amp; Ailyn Grace · January 1, 2027">
+<meta property="og:description" content="You're invited to our wedding. Tap to open.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blush:#f7e4e2;--blush2:#f1d3d1;--maroon:#6e1f33;--maroon2:#521527;--gold:#c49a52;--gold2:#e6c88a;--ink:#4a2a33;--soft:#8a5f66}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--blush);color:var(--ink);font:400 18px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body.locked{overflow:hidden;height:100svh}
+h1,h2,h3,p{margin:0}
+.script{font-family:"Great Vibes",cursive;font-weight:400}
+.gold{color:var(--gold)}
+section{position:relative;padding:72px 22px;text-align:center}
+.wrap{max-width:520px;margin:0 auto}
+h2{font-size:clamp(34px,9vw,46px);line-height:1.05;color:var(--maroon);font-weight:500}
+.kicker{font-size:19px;font-style:italic;color:var(--soft);margin-bottom:8px}
+.orn{display:block;width:120px;height:18px;margin:18px auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 28px;border-radius:999px;background:var(--maroon);color:#fff6ef;font:600 18px "Cormorant Garamond",serif;text-decoration:none;border:1px solid var(--gold);box-shadow:0 6px 18px #6e1f3330;transition:background .3s,transform .2s}
+.btn:active{transform:scale(.97)}
+.btn.done{background:var(--gold);color:var(--maroon2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="orn" viewBox="0 0 120 18"><path d="M2 9h40M78 9h40" stroke="currentColor" stroke-width="1"/><path d="M60 2l5 7-5 7-5-7z" fill="currentColor"/><circle cx="47" cy="9" r="2" fill="currentColor"/><circle cx="73" cy="9" r="2" fill="currentColor"/></symbol>
+</svg>
+
+<!-- PETALS -->
+<style>
+#petals{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.petal{position:absolute;top:-40px;width:var(--s);height:calc(var(--s)*.8);background:radial-gradient(ellipse at 30% 30%,#fbd3d6,#e79aa5 70%);border-radius:80% 0 80% 0;opacity:.85;animation:fall var(--d) linear var(--w) infinite}
+@keyframes fall{0%{transform:translate(0,-40px) rotate(0)}50%{transform:translate(var(--x),50vh) rotate(200deg)}100%{transform:translate(calc(var(--x)*-.5),105vh) rotate(420deg)}}
+</style>
+<div id="petals" aria-hidden="true"></div>
+
+<!-- COVER -->
+<style>
+#cover{position:fixed;inset:0;z-index:50;display:grid;place-items:center;align-content:center;gap:26px;background:radial-gradient(ellipse at center,#fbeeed,var(--blush) 60%,var(--blush2));transition:opacity 1s ease 1.5s,visibility 0s 2.5s;cursor:pointer;padding:20px}
+#cover.open{opacity:0;visibility:hidden}
+.book{position:relative;width:min(74vw,300px);aspect-ratio:3/4.1;perspective:1600px}
+.pages{position:absolute;inset:6px -6px -6px 6px;background:repeating-linear-gradient(90deg,#fffaf4 0 2px,#efe2d4 2px 3px);border-radius:4px 12px 12px 4px;box-shadow:0 20px 40px #52152740}
+.lid{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 35%,#86283f,var(--maroon) 55%,var(--maroon2));border-radius:4px 12px 12px 4px;transform-origin:left center;transition:transform 1.9s cubic-bezier(.6,.05,.3,1);transform-style:preserve-3d;box-shadow:inset 10px 0 18px #0004,0 14px 30px #52152750;display:grid;place-items:center;text-align:center;color:var(--gold2)}
+#cover.open .lid{transform:rotateY(-168deg)}
+.lid::before{content:"";position:absolute;inset:12px;border:2px solid var(--gold);border-radius:3px 8px 8px 3px}
+.lid::after{content:"";position:absolute;inset:18px;border:1px solid #c49a5280;border-radius:2px 6px 6px 2px}
+.lid-in{position:relative;padding:20px;backface-visibility:hidden}
+.mono{width:110px;height:110px;margin:0 auto 14px;display:block}
+.lid .names{font-size:clamp(30px,8.5vw,38px);line-height:1.1;color:#f6dfb2}
+.lid .date{margin-top:10px;font-size:15px;letter-spacing:.08em;color:var(--gold2)}
+.hint{font-style:italic;color:var(--maroon);font-size:19px;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+</style>
+<div id="cover" role="button" tabindex="0" aria-label="Open the invitation">
+  <div class="book">
+    <div class="pages"></div>
+    <div class="lid">
+      <div class="lid-in">
+        <svg class="mono" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="#c49a52" stroke-width="2"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#c49a52" stroke-width=".8" stroke-dasharray="2 4"/>
+          <g fill="#c49a52"><path d="M60 4l4 6-4 6-4-6zM60 104l4 6-4 6-4-6zM4 60l6-4 6 4-6 4zM104 60l6-4 6 4-6 4z"/></g>
+          <text x="60" y="74" text-anchor="middle" font-family="Great Vibes" font-size="44" fill="#f6dfb2">J&amp;A</text>
+        </svg>
+        <div class="names script">John Mark<br>&amp; Ailyn Grace</div>
+        <div class="date">1 · JANUARY · 2027</div>
+      </div>
+    </div>
+  </div>
+  <p class="hint">Tap the book to open</p>
+</div>
+
+<main id="main">
+
+<!-- INTRO -->
+<style>
+#intro{min-height:100svh;display:grid;place-items:center;background:radial-gradient(ellipse at top,#fdf1ef,var(--blush) 70%)}
+#intro .frame{border:1px solid var(--gold);padding:8px;max-width:520px;width:100%}
+#intro .frame>div{border:1px solid #c49a5266;padding:52px 18px}
+#intro .name{font-size:clamp(38px,10.5vw,54px);line-height:1.05;color:var(--maroon);font-weight:500}
+#intro .amp{font-size:58px;line-height:1;color:var(--gold);margin:6px 0}
+#intro .lead{font-style:italic;font-size:20px;color:var(--soft);margin-bottom:22px}
+#intro .req{font-size:20px;margin-top:22px;max-width:340px;margin-inline:auto}
+.scroll-cue{margin-top:34px;font-size:14px;letter-spacing:.1em;color:var(--soft)}
+</style>
+<section id="intro">
+  <div class="frame reveal"><div>
+    <p class="lead">Together with their families</p>
+    <h1 class="name">John Mark Andres</h1>
+    <div class="amp script">&amp;</div>
+    <h1 class="name">Ailyn Grace Salvador Abad</h1>
+    <svg class="orn gold" aria-hidden="true"><use href="#orn"/></svg>
+    <p class="req">request the honour of your presence as they begin their forever</p>
+    <p class="scroll-cue">SCROLL ↓</p>
+  </div></div>
+</section>
+
+<!-- SAVE THE DATE -->
+<style>
+#date{background:linear-gradient(var(--blush),#f4dad8)}
+.scroll{width:min(86vw,340px);margin:30px auto 0;display:flex;flex-direction:column;align-items:center}
+.rod{width:108%;height:22px;border-radius:11px;background:linear-gradient(#f3d79d,#b8873d 60%,#8c6427);box-shadow:0 4px 10px #52152735;position:relative;z-index:2}
+.rod::before,.rod::after{content:"";position:absolute;top:-3px;width:16px;height:28px;border-radius:6px;background:linear-gradient(#e6c88a,#8c6427)}
+.rod::before{left:-8px}.rod::after{right:-8px}
+.paper{width:100%;height:0;overflow:hidden;background:linear-gradient(90deg,#f0d9a8,#fbefd2 15%,#fff6e0 50%,#fbefd2 85%,#f0d9a8);margin:-4px 0;box-shadow:inset 0 8px 10px -6px #8c642766,inset 0 -8px 10px -6px #8c642766}
+.paper.anim{transition:height 1.6s cubic-bezier(.4,0,.2,1)}
+.paper-in{padding:34px 22px 38px;color:var(--maroon)}
+.paper-in .t{font-size:clamp(30px,8.5vw,40px);color:var(--maroon)}
+.paper-in .day{font-size:17px;letter-spacing:.12em;margin-top:14px;color:var(--soft)}
+.paper-in .big{display:flex;justify-content:center;align-items:baseline;gap:12px;margin:6px 0}
+.paper-in .big b{font-size:64px;font-weight:500;line-height:1}
+.paper-in .big span{font-size:22px}
+.paper-in .yr{font-size:22px;letter-spacing:.3em}
+.paper-in .tm{font-size:22px;font-weight:600;margin-top:12px}
+.paper-in .vn{font-size:18px;margin-top:6px;color:var(--ink)}
+.bottom{width:100%;display:flex;flex-direction:column;align-items:center;position:relative;z-index:2}
+.tassel{border:0;background:none;padding:0 20px 10px;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;animation:sway 3s ease-in-out infinite;transform-origin:top center}
+.tassel:active{cursor:grabbing}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.scroll.open .tassel{animation:none;opacity:.0;pointer-events:none;transition:opacity .6s}
+.scroll.open + .hint{opacity:0;animation:none}
+#date .hint{margin-top:10px;transition:opacity .6s}
+</style>
+<section id="date">
+  <div class="wrap">
+    <p class="kicker reveal">Save the date</p>
+    <h2 class="reveal">The day we say <span class="script gold">I do</span></h2>
+    <div class="scroll reveal" id="scroll">
+      <div class="rod"></div>
+      <div class="paper" id="paper"><div class="paper-in" id="paperIn">
+        <div class="t script">Wedding Ceremony &amp; Reception</div>
+        <div class="day">FRIDAY</div>
+        <div class="big"><span>January</span><b>1</b></div>
+        <div class="yr">2027</div>
+        <div class="tm">9:00 AM</div>
+        <div class="vn">DNM Catering and Events<br>Muñoz West, Roxas, Isabela</div>
+      </div></div>
+      <div class="bottom">
+        <div class="rod"></div>
+        <button class="tassel" id="tassel" aria-label="Pull the tassel to unroll the date">
+          <svg width="40" height="96" viewBox="0 0 40 96" aria-hidden="true">
+            <path d="M20 0v34" stroke="#8c6427" stroke-width="2.5"/>
+            <circle cx="20" cy="38" r="7" fill="#c49a52" stroke="#8c6427"/>
+            <path d="M14 44h12l6 46H8z" fill="#6e1f33"/>
+            <path d="M12 52v36M16 52v38M20 52v38M24 52v38M28 52v36" stroke="#e6c88a" stroke-width=".8" opacity=".7"/>
+            <rect x="12" y="44" width="16" height="6" rx="2" fill="#c49a52"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <p class="hint">Pull the tassel to unroll the date</p>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<style>
+#count{background:var(--maroon);color:#fff3e8}
+#count h2{color:#f6dfb2}
+#count .kicker{color:var(--gold2)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:440px;margin:30px auto 0}
+.cd div{border:1px solid var(--gold);border-radius:10px;padding:16px 4px 12px;background:#ffffff0d}
+.cd b{display:block;font-size:clamp(32px,9vw,46px);font-weight:500;line-height:1;color:#f6dfb2;font-variant-numeric:tabular-nums}
+.cd span{font-size:14px;color:var(--gold2)}
+</style>
+<section id="count">
+  <div class="wrap reveal">
+    <p class="kicker">Counting down to forever</p>
+    <h2>January 1, 2027</h2>
+    <div class="cd" aria-live="off">
+      <div><b id="cdD">0</b><span>days</span></div>
+      <div><b id="cdH">0</b><span>hours</span></div>
+      <div><b id="cdM">0</b><span>minutes</span></div>
+      <div><b id="cdS">0</b><span>seconds</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+<style>
+#cal{background:#f4dad8}
+#cal p{margin:12px auto 24px;font-size:19px;max-width:340px}
+</style>
+<section id="cal">
+  <div class="wrap reveal">
+    <h2>Keep the date</h2>
+    <p>Add our wedding to your calendar so you won't miss it.</p>
+    <a id="calBtn" class="btn" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=John%20Mark%20%26%20Ailyn%20Grace%27s%20Wedding&amp;dates=20270101T010000Z%2F20270101T070000Z&amp;details=Wedding%20Ceremony%20%26%20Reception.%20Get%20directions%3A%20https%3A%2F%2Fmaps.app.goo.gl%2FQ722oL141E4DA7fw7&amp;location=DNM%20Catering%20and%20Events%2C%20Mu%C3%B1oz%20West%2C%20Roxas%2C%20Isabela%2C%20Philippines&amp;ctz=Asia%2FManila">Add to Google Calendar</a>
+  </div>
+</section>
+
+<!-- FESTIVITIES -->
+<style>
+#fest{background:var(--blush)}
+.cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 4px 18px;scrollbar-width:none;justify-content:safe center}
+.cards::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(80vw,320px);scroll-snap-align:center;background:#fffaf6;border:1px solid var(--gold);border-radius:16px;padding:34px 20px;box-shadow:0 10px 28px #6e1f331a;position:relative}
+.card::before{content:"";position:absolute;inset:7px;border:1px solid #c49a5255;border-radius:11px;pointer-events:none}
+.card svg{width:58px;height:58px;color:var(--gold)}
+.card h3{font-size:28px;line-height:1.1;color:var(--maroon);font-weight:500;margin:12px 0 14px}
+.card p{font-size:18px}
+.card .when{font-weight:600;color:var(--maroon)}
+.dots{display:flex;justify-content:center;gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#c49a5255;transition:background .3s,transform .3s}
+.dots i.on{background:var(--maroon);transform:scale(1.25)}
+</style>
+<section id="fest">
+  <div class="wrap">
+    <p class="kicker reveal">Wedding festivities</p>
+    <h2 class="reveal">The celebration</h2>
+  </div>
+  <div class="cards reveal" id="cards"></div>
+  <div class="dots" id="dots"></div>
+</section>
+
+<!-- VENUE -->
+<style>
+#venue{background:linear-gradient(#f4dad8,var(--blush))}
+#venue h3{font-size:30px;color:var(--maroon);font-weight:500;margin-top:18px}
+#venue .addr{font-size:19px;margin:6px 0 26px}
+.pin{width:52px;height:52px;color:var(--maroon)}
+</style>
+<section id="venue">
+  <div class="wrap reveal">
+    <p class="kicker">The venue</p>
+    <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+    <h3>DNM Catering and Events</h3>
+    <p class="addr">Muñoz West, Roxas, Isabela, Philippines</p>
+    <p style="font-style:italic;margin-bottom:24px">Our wedding ceremony and reception will be held at the same venue.</p>
+    <a class="btn" href="https://maps.app.goo.gl/Q722oL141E4DA7fw7" target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+  </div>
+</section>
+
+<!-- GOOD TO KNOW -->
+<style>
+#know{background:var(--blush)}
+.dress{margin:26px auto 0;padding:28px 18px;border-top:1px solid #c49a5266;border-bottom:1px solid #c49a5266}
+.dress .big{font-size:38px;color:var(--maroon);font-weight:500;line-height:1.1}
+.dress em{display:block;font-size:20px;margin-top:4px}
+.sw{display:flex;justify-content:center;gap:14px;margin-top:16px}
+.sw span{width:42px;height:42px;border-radius:50%;border:3px solid #fffaf6;box-shadow:0 0 0 1px var(--gold)}
+.notes{list-style:none;padding:0;margin:26px auto 0;display:grid;gap:18px;text-align:center}
+.notes b{display:block;color:var(--maroon);font-size:21px;font-weight:600}
+</style>
+<section id="know">
+  <div class="wrap reveal">
+    <p class="kicker">Good to know</p>
+    <h2>For our guests</h2>
+    <div class="dress">
+      <div style="font-size:15px;letter-spacing:.14em;color:var(--soft)">DRESS CODE</div>
+      <div class="big">Semi-Formal</div>
+      <em>Classy but comfortable</em>
+      <div style="margin-top:16px;font-size:20px">Wedding motif: <b style="color:var(--maroon)">Burgundy</b> <span class="script gold" style="font-size:26px">&amp;</span> <b style="color:#a9826f">Nude</b></div>
+      <div class="sw" aria-hidden="true"><span style="background:#72283b"></span><span style="background:#d8b8a6"></span></div>
+    </div>
+    <ul class="notes">
+      <li><b>Guest arrival</b>Please arrive a little before 9:00 AM so we can begin our celebration on time.</li>
+      <li><b>Holiday travel</b>As our wedding falls on New Year's Day, please plan your travel accordingly.</li>
+      <li><b>Photos are welcome</b>We'd love for you to capture and share the beautiful moments of our special day!</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<style>
+footer{background:var(--maroon2);color:#fff3e8;text-align:center;padding:76px 22px 60px}
+footer .line{font-size:clamp(28px,7.5vw,38px);line-height:1.15;max-width:420px;margin:0 auto}
+footer .q{font-style:italic;font-size:20px;margin:22px 0;color:var(--gold2)}
+footer .names{font-size:clamp(40px,11vw,56px);color:#f6dfb2;line-height:1.1}
+footer .heart{width:34px;height:34px;color:#e79aa5;margin:20px auto 8px;display:block;animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}}
+footer small{font-size:14px;letter-spacing:.2em;color:var(--gold2)}
+</style>
+<footer>
+  <div class="reveal">
+    <p class="line">One love. One lifetime.<br>One beautiful beginning.</p>
+    <p class="q">“We can't wait to celebrate with you!”</p>
+    <p class="script" style="font-size:30px;color:var(--gold2)">With love,</p>
+    <p class="names script">John Mark &amp; Ailyn Grace</p>
+    <svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-10-9.3C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.6 1.3 4.3 2.5h3.4c.7-1.2 2.1-2.5 4.3-2.5 3.7 0 5.6 3.9 4 7.2C19.5 16.4 12 21 12 21z"/></svg>
+    <small>JANUARY 1, 2027</small>
+  </div>
+</footer>
+
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* petals */
+const petals = $('petals');
+const n = reduce ? 0 : (innerWidth < 500 ? 12 : 18);
+petals.innerHTML = Array.from({length:n}, () => {
+  const s = 10 + Math.random()*12, d = 9 + Math.random()*9, w = -Math.random()*18, x = (Math.random()*120 - 60);
+  return `<span class="petal" style="left:${Math.random()*100}%;--s:${s}px;--d:${d}s;--w:${w}s;--x:${x}px"></span>`;
+}).join('');
+
+/* reveals */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+const startReveals = () => document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* cover */
+const cover = $('cover');
+const openBook = () => {
+  if (cover.classList.contains('open')) return;
+  cover.classList.add('open');
+  setTimeout(() => { document.body.classList.remove('locked'); startReveals(); }, reduce ? 0 : 1700);
+};
+cover.addEventListener('click', openBook);
+cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(); } });
+
+/* scroll + tassel */
+const scroll = $('scroll'), paper = $('paper'), paperIn = $('paperIn'), tassel = $('tassel');
+let full = 0, dragging = false, startY = 0, moved = 0, opened = false;
+const measure = () => full = paperIn.scrollHeight;
+const unroll = () => {
+  if (opened) return; opened = true; measure();
+  paper.classList.add('anim'); paper.style.height = full + 'px'; scroll.classList.add('open');
+  setTimeout(() => { paper.style.height = 'auto'; }, 1700);
+};
+tassel.addEventListener('pointerdown', e => {
+  if (opened) return; measure(); dragging = true; moved = 0; startY = e.clientY;
+  paper.classList.remove('anim'); tassel.setPointerCapture(e.pointerId);
+});
+tassel.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  moved = Math.max(0, e.clientY - startY);
+  paper.style.height = Math.min(full, moved * 1.4) + 'px';
+  if (moved * 1.4 > full * .45) { dragging = false; unroll(); }
+});
+const release = () => {
+  if (!dragging) return; dragging = false;
+  if (moved < 8) { unroll(); return; }
+  paper.classList.add('anim'); paper.style.height = '0px';
+};
+tassel.addEventListener('pointerup', release);
+tassel.addEventListener('pointercancel', release);
+tassel.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unroll(); } });
+
+/* countdown */
+const target = Date.parse('2027-01-01T09:00:00+08:00');
+const pad = v => String(v).padStart(2, '0');
+const tick = () => {
+  let t = Math.max(0, target - Date.now()) / 1000;
+  const d = Math.floor(t / 86400); t -= d * 86400;
+  const h = Math.floor(t / 3600); t -= h * 3600;
+  const m = Math.floor(t / 60); const s = Math.floor(t - m * 60);
+  $('cdD').textContent = d; $('cdH').textContent = pad(h); $('cdM').textContent = pad(m); $('cdS').textContent = pad(s);
+};
+tick(); setInterval(tick, 1000);
+
+/* calendar */
+const calBtn = $('calBtn');
+calBtn.addEventListener('click', () => { calBtn.textContent = 'Added to calendar ✓'; calBtn.classList.add('done'); });
+
+/* festivities */
+const rings = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="24" cy="38" r="14" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="40" cy="38" r="14" fill="none" stroke="currentColor" stroke-width="3"/><path d="M40 24l-4-8h8z" fill="currentColor"/></svg>';
+const events = [
+  {icon:rings, name:'Wedding Ceremony & Reception', date:'Friday, January 1, 2027', time:'9:00 AM', venue:'DNM Catering and Events, Muñoz West, Roxas, Isabela'}
+];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cards = $('cards'), dots = $('dots');
+cards.innerHTML = events.map(e => `<article class="card">${e.icon}<h3>${esc(e.name)}</h3><p>${esc(e.date)}</p><p class="when">${esc(e.time)}</p><p>${esc(e.venue)}</p></article>`).join('');
+if (events.length > 1) {
+  dots.innerHTML = events.map((_, i) => `<i class="${i ? '' : 'on'}"></i>`).join('');
+  const ds = [...dots.children];
+  cards.addEventListener('scroll', () => {
+    const c = [...cards.children], mid = cards.scrollLeft + cards.clientWidth / 2;
+    let best = 0, bd = 1e9;
+    c.forEach((el, i) => { const d = Math.abs(el.offsetLeft + el.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    ds.forEach((dt, i) => dt.classList.toggle('on', i === best));
+  }, {passive:true});
+}
+}
+</script>
+</body>
+</html>
