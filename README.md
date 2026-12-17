@@ -2,7 +2,7 @@
 
 Single-file, mobile-first wedding invitation (HTML, CSS and JavaScript in `index.html`).
 
-- Wedding: Friday, January 1, 2027, 9:00 AM (Asia/Manila)
+- Wedding: Wednesday, December 30, 2026, 9:00 AM (Asia/Manila)
 - Venue: DNM Catering and Events, Muñoz West, Roxas, Isabela
 
 ## Run
