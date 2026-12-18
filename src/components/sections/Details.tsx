@@ -5,7 +5,9 @@ import { action, eyebrow, sectionPadding } from "./SectionUI";
 
 export function Details() {
   return (
-    <section className={`relative bg-[#f7eee8]/55 text-center ${sectionPadding}`}>
+    <section
+      className={`relative bg-[#f7eee8]/55 text-center ${sectionPadding}`}
+    >
       <div className="reveal relative mx-auto max-w-[680px] border border-[#e2cdbf] bg-[#fffaf5] px-[18px] py-[55px] shadow-[0_16px_50px_#6f3e3e10] before:pointer-events-none before:absolute before:inset-[7px] before:border before:border-[#eadbd0] sm:px-6 sm:py-[65px] sm:before:inset-[10px]">
         <span className={eyebrow}>The celebration</span>
         <h2 className="font-display mx-auto my-6 text-[clamp(3rem,8vw,4.5rem)] leading-[0.95] font-medium text-burgundy">
