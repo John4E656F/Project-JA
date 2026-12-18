@@ -14,25 +14,36 @@ export default function Page() {
   return (
     <InvitationExperience>
       <Hero />
-      <FloralDivider side="right" shape="corner-up-left" />
       <Countdown />
-      <FloralDivider side="left" />
+      <div className="relative z-40 h-0" aria-hidden="true">
+        <img
+          src="/florals/rose-vertical.png"
+          alt=""
+          className="pointer-events-none absolute top-0 right-100 max-w-none  -translate-y-1/2 select-none opacity-90 rotate-90 scale-y-[-1] h-[clamp(420px,42vw,520px)] w-auto"
+        />
+      </div>
+      <div className="relative z-40 h-0" aria-hidden="true">
+        <img
+          src="/florals/rose-vertical.png"
+          alt=""
+          className="pointer-events-none absolute top-0 left-100 max-w-none  -translate-y-1/2 select-none opacity-90 rotate-90 h-[clamp(420px,42vw,520px)] w-auto"
+        />
+      </div>
       <Details />
-      <FloralDivider side="right" />
+      <FloralDivider side="right" shape="straight" />
       <DressCode />
       {wedding.photos.length > 0 ? (
         <>
-          <FloralDivider side="left" />
+          <FloralDivider side="left" shape="L" />
           <Gallery />
-          <FloralDivider side="right" />
+          <FloralDivider side="right" shape="L" />
         </>
       ) : (
-        <FloralDivider side="left" />
+        <FloralDivider side="left" shape="L" />
       )}
       <Reminders />
-      <FloralDivider side="right" />
+      <FloralDivider side="right" shape="L" />
       <PhotographyNote />
-      <FloralDivider side="left" />
       <Closing />
     </InvitationExperience>
   );

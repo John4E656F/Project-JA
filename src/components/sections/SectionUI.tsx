@@ -5,11 +5,17 @@ export const rule = "mx-auto my-6 block h-px w-[66px] bg-gold";
 export const action =
   "inline-flex min-h-12 w-full max-w-[285px] items-center justify-center gap-3 border border-burgundy px-5 py-3 text-center text-[0.71rem] font-bold tracking-[0.14em] uppercase transition-transform hover:-translate-y-0.5";
 
-export function Floral({ className = "" }: { className?: string }) {
+export function Floral({
+  className = "",
+  src = "/florals/rose-corner.webp",
+}: {
+  className?: string;
+  src?: string;
+}) {
   return (
     <img
       className={`pointer-events-none absolute z-30 block select-none ${className}`}
-      src="/florals/rose-corner.webp"
+      src={src}
       alt=""
       aria-hidden="true"
     />

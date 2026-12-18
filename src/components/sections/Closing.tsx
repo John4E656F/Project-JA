@@ -6,7 +6,14 @@ export function Closing() {
     <footer
       className={`relative grid min-h-[630px] place-items-center bg-burgundy text-center text-[#fff8f2] sm:min-h-[600px] ${sectionPadding}`}
     >
-      <Floral className="-right-[150px] -bottom-[110px] w-[clamp(280px,45vw,540px)] rotate-180 opacity-90 sm:-right-[120px]" />
+            <Floral
+        className="-left-[150px] -top-[0px] w-[clamp(280px,45vw,540px)] rotate-0 opacity-90 sm:-right-[120px]"
+        src="/florals/rose-corner-burgundy.webp"
+      />
+      <Floral
+        className="-right-[150px] -bottom-[0px] w-[clamp(280px,45vw,540px)] rotate-180 opacity-90 sm:-right-[120px]"
+        src="/florals/rose-corner-burgundy.webp"
+      />
       <div className="reveal relative z-10">
         <span className={`${eyebrow} !text-[#e2b7aa]`}>
           A beautiful beginning
