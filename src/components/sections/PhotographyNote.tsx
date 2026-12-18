@@ -2,7 +2,7 @@ import { eyebrow, sectionPadding } from "./SectionUI";
 
 export function PhotographyNote() {
   return (
-    <section className={`reveal bg-[#f4e7e1] text-center ${sectionPadding}`}>
+    <section className={`reveal bg-[#f4e7e1]/55 text-center ${sectionPadding}`}>
       <span
         className="mx-auto mb-5 block text-[2rem] text-[#a97879]"
         aria-hidden="true"

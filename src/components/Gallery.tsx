@@ -33,7 +33,7 @@ export function Gallery() {
   if (photos.length === 0) return null;
 
   return (
-    <section className="bg-[#f7eee8] px-[22px] py-[78px] sm:py-[100px]">
+    <section className="bg-[#f7eee8]/55 px-[22px] py-[78px] sm:py-[100px]">
       <SectionHeading
         overline="John Mark & Ailyn Grace"
         title="Our Precious Moments"

@@ -4,8 +4,8 @@ import { sectionPadding } from "./SectionUI";
 
 export function Reminders() {
   return (
-    <section className={`bg-[#fffaf5] ${sectionPadding}`}>
-      <SectionHeading overline="January 1, 2027" title="Gentle Reminders" />
+    <section className={`bg-[#fffaf5]/55 ${sectionPadding}`}>
+      <SectionHeading overline="December 30, 2026" title="Gentle Reminders" />
       <div className="reveal mx-auto max-w-[720px] border-t border-[#e2c8b9]">
         {wedding.reminders.map((item, index) => (
           <div

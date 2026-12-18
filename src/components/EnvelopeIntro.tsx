@@ -163,7 +163,7 @@ export function EnvelopeIntro({ onFinish }: Props) {
             <span className="pin-letter-overline">You're Invited</span>
             <strong>{wedding.shortNames}</strong>
             <span className="pin-letter-rule" />
-            <span className="pin-letter-date">January 1, 2027</span>
+            <span className="pin-letter-date">December 30, 2026</span>
           </span>
           <span className="pin-fold pin-left">
             <span className="pin-fold-front" />

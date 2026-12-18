@@ -29,7 +29,7 @@ export function Closing() {
           {wedding.shortNames}
         </strong>
         <span className="text-[0.65rem] tracking-[0.35em] text-[#dfbcb3]">
-          JANUARY 1, 2027
+          DECEMBER 30, 2026
         </span>
       </div>
     </footer>

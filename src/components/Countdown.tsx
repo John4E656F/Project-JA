@@ -36,7 +36,7 @@ export function Countdown() {
   return (
     <section className="relative bg-burgundy px-[22px] py-[78px] text-center text-cream sm:py-[100px]">
       <SectionHeading
-        overline="January 1, 2027"
+        overline="December 30, 2026"
         title="Counting Down to Our Forever"
         inverse
       />
@@ -68,7 +68,7 @@ export function Countdown() {
         </div>
       )}
       <p className="mt-7 text-[0.78rem] tracking-[0.04em] text-[#e5c8c0]">
-        January 1, 2027 · 9:00 AM Philippine Standard Time
+        December 30, 2026 · 9:00 AM Philippine Standard Time
       </p>
     </section>
   );

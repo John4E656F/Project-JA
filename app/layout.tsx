@@ -3,11 +3,12 @@ import type { ReactNode } from "react";
 import "./globals.css";
 import "./envelope.css";
 import "./falling-florals.css";
+import "./animated-background.css";
 
 export const metadata: Metadata = {
   title: "John Mark & Ailyn Grace | Wedding Invitation",
   description:
-    "You're invited to celebrate the wedding of John Mark Andres and Ailyn Grace Salvador Abad on January 1, 2027.",
+    "You're invited to celebrate the wedding of John Mark Andres and Ailyn Grace Salvador Abad on December 30, 2026.",
 };
 
 export const viewport: Viewport = {

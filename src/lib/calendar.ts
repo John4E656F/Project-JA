@@ -1,7 +1,7 @@
 import { wedding } from "./wedding";
 
-const startUTC = "20270101T010000Z";
-const endUTC = "20270101T070000Z";
+const startUTC = "20261230T010000Z";
+const endUTC = "20261230T070000Z";
 const description = `Wedding Ceremony & Reception. Get directions: ${wedding.maps}`;
 
 export function googleCalendarUrl() {
@@ -47,7 +47,7 @@ export function calendarFile() {
     "PRODID:-//John Mark and Ailyn Grace//Wedding Invitation//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
-    "UID:john-mark-ailyn-grace-wedding-20270101@invitation.local",
+    "UID:john-mark-ailyn-grace-wedding-20261230@invitation.local",
     `DTSTAMP:${new Date()
       .toISOString()
       .replace(/[-:]/g, "")

@@ -5,11 +5,25 @@ export function Hero() {
   return (
     <section
       id="invitation"
-      className="relative flex min-h-svh items-center justify-center bg-[radial-gradient(ellipse_at_center,#fffdf8,#fbf6f0_72%,#f4e8e1)] px-[17px] pt-6 pb-[60px] text-center sm:px-5 sm:pt-10"
+      className="relative flex min-h-svh items-center justify-center px-[17px] pt-6 pb-[60px] text-center sm:px-5 sm:pt-10"
     >
       <Floral className="-top-[50px] -left-[130px] w-[240px] opacity-80 sm:-top-[62px] sm:-left-[85px] sm:w-[clamp(245px,35vw,450px)]" />
       <div className="relative z-10 w-full max-w-[720px] border border-[#dfc7b4] p-[7px] sm:p-3">
         <div className="reveal border border-[#e9d7c8] px-[18px] pt-14 pb-11 sm:px-7 sm:pt-[clamp(55px,10vw,95px)] sm:pb-[58px]">
+          <figure className="relative mx-auto mb-6 w-[min(78vw,340px)] sm:w-[360px]">
+            <span
+              className="couple-halo absolute inset-x-[6%] top-[4%] bottom-[18%] rounded-t-full bg-[radial-gradient(ellipse_at_50%_40%,#e9c9a0aa,#f3dcd400_70%)]"
+              aria-hidden="true"
+            />
+            <img
+              className="couple-photo relative block h-auto w-full select-none"
+              src="/couple.webp"
+              width={687}
+              height={1128}
+              alt={`${wedding.groom} and ${wedding.bride}`}
+              fetchPriority="high"
+            />
+          </figure>
           <span className={eyebrow}>Wedding Ceremony & Reception</span>
           <div className="mx-auto mt-7 mb-2">
             <h2 className="font-display m-0 text-[clamp(3.15rem,9vw,5.9rem)] leading-[0.93] font-medium text-burgundy">

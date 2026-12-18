@@ -3,7 +3,7 @@ import { rule, sectionPadding } from "./SectionUI";
 
 export function DressCode() {
   return (
-    <section className={`bg-cream text-center ${sectionPadding}`}>
+    <section className={`bg-cream/55 text-center ${sectionPadding}`}>
       <SectionHeading overline="Burgundy & Nude" title="Dress Code" />
       <div className="reveal mx-auto max-w-[500px]">
         <p className="font-display mb-0 text-[clamp(2.5rem,7vw,3.6rem)] text-burgundy">

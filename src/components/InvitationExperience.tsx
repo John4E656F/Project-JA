@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { AnimatedBackground } from "./AnimatedBackground";
 import { EnvelopeIntro } from "./EnvelopeIntro";
 import { FallingFlorals } from "./FallingFlorals";
 import { FloralOverlay } from "./FloralOverlay";
@@ -36,6 +37,7 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
   }, [opened]);
   return (
     <>
+      <AnimatedBackground />
       {!opened && <EnvelopeIntro onFinish={finishOpening} />}
       <main
         className="relative overflow-x-clip"

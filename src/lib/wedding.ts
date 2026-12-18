@@ -2,9 +2,9 @@ export const wedding = {
   shortNames: "John Mark & Ailyn Grace",
   groom: "John Mark Andres",
   bride: "Ailyn Grace Salvador Abad",
-  date: "Friday, January 1, 2027",
-  startISO: "2027-01-01T09:00:00+08:00",
-  endISO: "2027-01-01T15:00:00+08:00",
+  date: "Wednesday, December 30, 2026",
+  startISO: "2026-12-30T09:00:00+08:00",
+  endISO: "2026-12-30T15:00:00+08:00",
   time: "9:00 AM",
   venue: "DNM Catering and Events",
   address: "Muñoz West, Roxas, Isabela, Philippines",
@@ -20,10 +20,6 @@ export const wedding = {
     {
       title: "One Venue",
       text: "Our wedding ceremony and reception will be held at the same venue.",
-    },
-    {
-      title: "Holiday Travel",
-      text: "As our wedding falls on New Year's Day, please plan your travel accordingly.",
     },
   ],
   // Add 3–5 approved couple photos to public/photos and list their filenames here.
