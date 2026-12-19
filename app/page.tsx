@@ -26,7 +26,7 @@ export default function Page() {
         <img
           src="/florals/rose-vertical.png"
           alt=""
-          className="pointer-events-none absolute top-0 left-[15vw] max-w-none -translate-y-1/2  z-30 block select-none w-[100px] rotate-90 scale-y-[-1]"
+          className="pointer-events-none absolute top-0 left-[15vw] max-w-none -translate-y-1/2  z-30 block select-none w-[100px] rotate-90 "
         />
       </div>
       <Details />
