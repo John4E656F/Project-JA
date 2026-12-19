@@ -24,6 +24,6 @@ export const wedding = {
   ],
   // Add 3–5 approved couple photos to public/photos and list their filenames here.
   photos: [] as { src: string; alt: string }[],
-  // Add an approved, licensed file to public/music and set this path, e.g. '/music/our-song.mp3'.
-  musicSrc: "",
+  // Background music. Starts when the guest taps the envelope; loops; pause/play button after.
+  musicSrc: "/music/die-with-a-smile-acoustic.mp3",
 };

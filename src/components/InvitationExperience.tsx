@@ -1,6 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { wedding } from "../lib/wedding";
 import { AnimatedBackground } from "./AnimatedBackground";
 import { EnvelopeIntro } from "./EnvelopeIntro";
 import { FallingFlorals } from "./FallingFlorals";
@@ -29,6 +36,26 @@ function useReveal() {
 
 export function InvitationExperience({ children }: { children: ReactNode }) {
   const [opened, setOpened] = useState(false);
+  const audio = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [musicFailed, setMusicFailed] = useState(false);
+  const startMusic = useCallback(() => {
+    const a = audio.current;
+    if (!a) return;
+    a.play().then(
+      () => setPlaying(true),
+      () => setPlaying(false),
+    );
+  }, []);
+  const toggleMusic = useCallback(() => {
+    const a = audio.current;
+    if (!a) return;
+    if (a.paused) startMusic();
+    else {
+      a.pause();
+      setPlaying(false);
+    }
+  }, [startMusic]);
   const finishOpening = useCallback(() => {
     window.scrollTo(0, 0);
     setOpened(true);
@@ -49,7 +76,20 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
   return (
     <>
       <AnimatedBackground />
-      {!opened && <EnvelopeIntro onFinish={finishOpening} />}
+      {wedding.musicSrc && !musicFailed && (
+        <audio
+          ref={audio}
+          src={wedding.musicSrc}
+          loop
+          preload="metadata"
+          onError={() => setMusicFailed(true)}
+          onPause={() => setPlaying(false)}
+          onPlay={() => setPlaying(true)}
+        />
+      )}
+      {!opened && (
+        <EnvelopeIntro onFinish={finishOpening} onOpenStart={startMusic} />
+      )}
       <main
         className="relative overflow-x-clip"
         aria-hidden={!opened}
@@ -59,7 +99,9 @@ export function InvitationExperience({ children }: { children: ReactNode }) {
         <FloralOverlay />
       </main>
       {opened && <FallingFlorals />}
-      {opened && <MusicController />}
+      {opened && wedding.musicSrc && !musicFailed && (
+        <MusicController playing={playing} onToggle={toggleMusic} />
+      )}
     </>
   );
 }

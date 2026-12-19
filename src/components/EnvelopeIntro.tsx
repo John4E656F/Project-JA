@@ -2,11 +2,11 @@ import { useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { wedding } from "../lib/wedding";
 
-type Props = { onFinish: () => void };
+type Props = { onFinish: () => void; onOpenStart?: () => void };
 
 const random = (min: number, max: number) => min + Math.random() * (max - min);
 
-export function EnvelopeIntro({ onFinish }: Props) {
+export function EnvelopeIntro({ onFinish, onOpenStart }: Props) {
   const [opening, setOpening] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -152,7 +152,11 @@ export function EnvelopeIntro({ onFinish }: Props) {
         <button
           className="pin-envelope"
           type="button"
-          onClick={() => setOpening(true)}
+          onClick={() => {
+            // Runs inside the tap so mobile browsers allow audio to start.
+            onOpenStart?.();
+            setOpening(true);
+          }}
           disabled={opening}
           aria-label="Open the wedding invitation"
         >
