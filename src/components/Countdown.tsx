@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { wedding } from "../lib/wedding";
 import { SectionHeading } from "./SectionHeading";
 
@@ -46,7 +46,7 @@ export function Countdown() {
         </p>
       ) : (
         <div
-          className="reveal mx-auto grid max-w-[600px] grid-cols-4 border-y border-[#b98993] py-6"
+          className="reveal-stagger mx-auto grid max-w-[600px] grid-cols-4 border-y border-[#b98993] py-6"
           role="timer"
           aria-label="Time until the wedding"
         >
@@ -54,8 +54,12 @@ export function Countdown() {
             <div
               className={index > 0 ? "border-l border-[#a66a79]" : ""}
               key={unit.label}
+              style={{ "--stagger-index": index } as CSSProperties}
             >
-              <strong className="font-display block text-[clamp(2.2rem,7vw,4.4rem)] leading-none font-normal">
+              <strong
+                className="tick font-display block text-[clamp(2.2rem,7vw,4.4rem)] leading-none font-normal"
+                key={unit.value}
+              >
                 {unit.value === null
                   ? "--"
                   : String(unit.value).padStart(2, "0")}

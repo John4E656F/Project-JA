@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { wedding } from "../../lib/wedding";
 import { SectionHeading } from "../SectionHeading";
 import { sectionPadding } from "./SectionUI";
@@ -6,11 +7,12 @@ export function Reminders() {
   return (
     <section className={`bg-[#fffaf5]/55 ${sectionPadding}`}>
       <SectionHeading overline="December 30, 2026" title="Gentle Reminders" />
-      <div className="reveal mx-auto max-w-[720px] border-t border-[#e2c8b9]">
+      <div className="reveal-stagger mx-auto max-w-[720px] border-t border-[#e2c8b9]">
         {wedding.reminders.map((item, index) => (
           <div
             className="grid grid-cols-[35px_1fr_20px] items-start gap-3 border-b border-[#e2c8b9] py-6 sm:grid-cols-[55px_1fr_30px] sm:gap-5"
             key={item.title}
+            style={{ "--stagger-index": index } as CSSProperties}
           >
             <span className="font-display text-[1.55rem] text-gold">
               0{index + 1}
@@ -23,7 +25,10 @@ export function Reminders() {
                 {item.text}
               </p>
             </div>
-            <span className="text-[1.45rem] text-gold" aria-hidden="true">
+            <span
+              className="flourish text-[1.45rem] text-gold"
+              aria-hidden="true"
+            >
               ✽
             </span>
           </div>

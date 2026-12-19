@@ -27,26 +27,127 @@ a:focus-visible {
   outline-offset: 5px;
 }
 
-.reveal {
+.reveal,
+.reveal-stagger {
   opacity: 0;
-  transform: translateY(22px);
+  transform: translateY(24px) scale(0.98);
   transition:
-    opacity 0.8s ease,
-    transform 0.8s ease;
+    opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal.visible {
+.reveal.visible,
+.reveal-stagger.visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+
+/* Direct children of a .reveal-stagger pop in one after another once the
+   container becomes visible; --stagger-index is set inline per item. */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger-index, 0) * 90ms + 150ms);
+}
+
+.reveal-stagger.visible > * {
+  opacity: 1;
+  transform: none;
+}
+
+/* Signature spin-in flourish for the gold ✦ / ✽ / ◈ accents used across sections. */
+.flourish {
+  display: inline-block;
+  opacity: 0;
+  transform: scale(0.4) rotate(-25deg);
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s,
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+}
+
+.reveal.visible .flourish,
+.reveal-stagger.visible .flourish {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
+}
+
+/* Gold rule lines grow outward from the center once their section is revealed. */
+.rule-grow {
+  transform: scaleX(0);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+}
+
+.reveal.visible .rule-grow,
+.reveal-stagger.visible .rule-grow {
+  transform: scaleX(1);
+}
+
+@keyframes tick-pulse {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.tick {
+  animation: tick-pulse 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes scroll-cue-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+.scroll-cue {
+  display: inline-block;
+  animation: scroll-cue-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes music-pulse {
+  0%,
+  100% {
+    box-shadow: 0 5px 15px #2f152555;
+  }
+  50% {
+    box-shadow: 0 5px 22px #72283b99;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
+  .reveal,
+  .reveal-stagger,
+  .reveal-stagger > * {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+  .flourish {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .rule-grow {
+    transform: none;
+    transition: none;
+  }
+  .tick,
+  .scroll-cue {
+    animation: none;
   }
 }

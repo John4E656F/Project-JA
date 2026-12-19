@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { wedding } from "../lib/wedding";
 import { SectionHeading } from "./SectionHeading";
 
@@ -38,16 +38,17 @@ export function Gallery() {
         overline="John Mark & Ailyn Grace"
         title="Our Precious Moments"
       />
-      <div className="reveal mx-auto grid max-w-[850px] grid-cols-2 gap-4">
+      <div className="reveal-stagger mx-auto grid max-w-[850px] grid-cols-2 gap-4">
         {photos.map((photo, index) => (
           <button
             className="aspect-[4/5] overflow-hidden bg-[#e9d4cc] p-0 [&:nth-child(3n)]:col-span-2 [&:nth-child(3n)]:aspect-video"
             key={photo.src}
+            style={{ "--stagger-index": index } as CSSProperties}
             onClick={() => setActive(index)}
             aria-label={`Open photo ${index + 1} of ${photos.length}: ${photo.alt}`}
           >
             <img
-              className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+              className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-[1.04]"
               src={photo.src}
               alt={photo.alt}
               loading="lazy"

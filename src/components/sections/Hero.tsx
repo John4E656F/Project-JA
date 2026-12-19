@@ -7,8 +7,8 @@ export function Hero() {
       id="invitation"
       className="relative flex min-h-svh items-center justify-center px-[17px] pt-6 pb-[60px] text-center sm:px-5 sm:pt-10"
     >
-      <Floral className="-top-[50px] -left-[130px] w-[240px] opacity-80 sm:-top-[62px] sm:-left-[85px] sm:w-[clamp(245px,35vw,450px)]" />
-      <Floral className="-top-[50px] -right-[130px] w-[240px] opacity-80 sm:-top-[62px] sm:-right-[85px] sm:w-[clamp(245px,35vw,450px)] scale-x-[-1]" />
+      <Floral className="-top-[0px] -left-[0px] w-[240px] opacity-80 sm:-top-[0px] sm:-left-[0px] sm:w-[clamp(245px,35vw,450px)]" />
+      <Floral className="-top-[0px] -right-[0px] w-[240px] opacity-80 sm:-top-[0px] sm:-right-[0px] sm:w-[clamp(245px,35vw,450px)] scale-x-[-1]" />
       <div className="relative z-10 w-full max-w-[720px] border border-[#dfc7b4] p-[7px] sm:p-3">
         <div className="reveal border border-[#e9d7c8] px-[18px] pt-14 pb-11 sm:px-7 sm:pt-[clamp(55px,10vw,95px)] sm:pb-[58px]">
           <figure className="relative mx-auto mb-6 w-[min(78vw,340px)] sm:w-[360px]">
@@ -37,7 +37,7 @@ export function Hero() {
               {wedding.bride}
             </h2>
           </div>
-          <span className={rule} aria-hidden="true" />
+          <span className={`${rule} rule-grow`} aria-hidden="true" />
           <p className="font-script mb-3 text-[clamp(2.25rem,6vw,3rem)] text-burgundy">
             We're getting married!
           </p>
@@ -56,7 +56,9 @@ export function Hero() {
       </div>
       <div className="absolute bottom-4 z-20 text-[0.6rem] font-bold tracking-[0.22em] text-[#987a73]">
         SCROLL TO DISCOVER{" "}
-        <span className="mt-1 block text-xl tracking-normal">↓</span>
+        <span className="scroll-cue mt-1 block text-xl tracking-normal">
+          ↓
+        </span>
       </div>
     </section>
   );

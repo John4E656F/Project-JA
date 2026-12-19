@@ -19,18 +19,31 @@ export default function Page() {
         <img
           src="/florals/rose-vertical.png"
           alt=""
-          className="pointer-events-none absolute top-0 right-100 max-w-none  -translate-y-1/2 select-none opacity-90 rotate-90 scale-y-[-1] h-[clamp(420px,42vw,520px)] w-auto"
+          className="pointer-events-none absolute top-0 right-[15vw] max-w-none -translate-y-1/2  z-30 block select-none w-[100px] rotate-90 scale-y-[-1]"
         />
       </div>
       <div className="relative z-40 h-0" aria-hidden="true">
         <img
           src="/florals/rose-vertical.png"
           alt=""
-          className="pointer-events-none absolute top-0 left-100 max-w-none  -translate-y-1/2 select-none opacity-90 rotate-90 h-[clamp(420px,42vw,520px)] w-auto"
+          className="pointer-events-none absolute top-0 left-[15vw] max-w-none -translate-y-1/2  z-30 block select-none w-[100px] rotate-90 scale-y-[-1]"
         />
       </div>
       <Details />
-      <FloralDivider side="right" shape="straight" />
+      <div className="relative z-40 h-0" aria-hidden="true">
+        <img
+          src="/florals/rose-vertical.png"
+          alt=""
+          className="pointer-events-none absolute top-15 right-[0px] max-w-none -translate-y-1/2  z-30 block select-none w-[130px] h-[250px] rotate-0 scale-x-[1]"
+        />
+      </div>
+      <div className="relative z-40 h-0" aria-hidden="true">
+        <img
+          src="/florals/rose-vertical.png"
+          alt=""
+          className="pointer-events-none absolute top-15 left-[0px] max-w-none -translate-y-1/2  z-30 block select-none w-[130px] h-[250px] rotate-0 scale-x-[-1]"
+        />
+      </div>
       <DressCode />
       {wedding.photos.length > 0 ? (
         <>
@@ -39,10 +52,22 @@ export default function Page() {
           <FloralDivider side="right" shape="L" />
         </>
       ) : (
-        <FloralDivider side="left" shape="L" />
+        <div className="relative z-40 h-0" aria-hidden="true">
+          <img
+            src="/florals/rose-corner.webp"
+            alt=""
+            className="pointer-events-none absolute top-15 left-[0px] max-w-none -translate-y-1/2  z-30 block select-none w-[130px] h-[130px] rotate-0 "
+          />
+        </div>
       )}
       <Reminders />
-      <FloralDivider side="right" shape="L" />
+        <div className="relative z-40 h-0" aria-hidden="true">
+          <img
+            src="/florals/rose-corner.webp"
+            alt=""
+            className="pointer-events-none absolute top-15 right-[0px] max-w-none -translate-y-1/2  z-30 block select-none w-[130px] h-[130px] rotate-0 scale-x-[-1]"
+          />
+        </div>
       <PhotographyNote />
       <Closing />
     </InvitationExperience>

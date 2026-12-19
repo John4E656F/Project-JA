@@ -9,7 +9,9 @@ import { MusicController } from "./MusicController";
 
 function useReveal() {
   useEffect(() => {
-    const els = document.querySelectorAll<HTMLElement>(".reveal");
+    const els = document.querySelectorAll<HTMLElement>(
+      ".reveal, .reveal-stagger",
+    );
     const observer = new IntersectionObserver(
       (entries) =>
         entries.forEach((entry) => {
@@ -27,8 +29,17 @@ function useReveal() {
 
 export function InvitationExperience({ children }: { children: ReactNode }) {
   const [opened, setOpened] = useState(false);
-  const finishOpening = useCallback(() => setOpened(true), []);
+  const finishOpening = useCallback(() => {
+    window.scrollTo(0, 0);
+    setOpened(true);
+  }, []);
   useReveal();
+  useEffect(() => {
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+  }, []);
   useEffect(() => {
     document.body.style.overflow = opened ? "" : "hidden";
     return () => {

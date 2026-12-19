@@ -6,12 +6,12 @@ export function Closing() {
     <footer
       className={`relative grid min-h-[630px] place-items-center bg-burgundy text-center text-[#fff8f2] sm:min-h-[600px] ${sectionPadding}`}
     >
-            <Floral
-        className="-left-[150px] -top-[0px] w-[clamp(280px,45vw,540px)] rotate-0 opacity-90 sm:-right-[120px]"
+      <Floral
+        className="pointer-events-none absolute top-20 left-[10px] max-w-none -translate-y-1/2  z-30 block select-none w-[130px] h-[130px] rotate-0 "
         src="/florals/rose-corner-burgundy.webp"
       />
       <Floral
-        className="-right-[150px] -bottom-[0px] w-[clamp(280px,45vw,540px)] rotate-180 opacity-90 sm:-right-[120px]"
+        className="pointer-events-none absolute bottom-2 right-[10px] max-w-none  scale-x-[-1]  z-30 block select-none w-[130px] h-[130px] rotate-90 "
         src="/florals/rose-corner-burgundy.webp"
       />
       <div className="reveal relative z-10">
@@ -23,7 +23,10 @@ export function Closing() {
           <br />
           One beautiful beginning.
         </h2>
-        <span className="m-5 block text-xl text-[#e4bdab]" aria-hidden="true">
+        <span
+          className="flourish m-5 block text-xl text-[#e4bdab]"
+          aria-hidden="true"
+        >
           ✦
         </span>
         <p className="font-display mb-8 text-[1.55rem] italic">
@@ -32,8 +35,14 @@ export function Closing() {
         <span className="font-script block text-[2.4rem] text-[#ead0c2]">
           With Love,
         </span>
+        <strong className="font-script mx-auto mt-2 block text-[clamp(2.7rem,8vw,4.5rem)] font-normal">
+          John Mark
+        </strong>
+        <strong className="font-script mx-auto  block text-[clamp(2.7rem,8vw,4.5rem)] font-normal">
+          &
+        </strong>
         <strong className="font-script mx-auto mt-1 mb-7 block text-[clamp(2.7rem,8vw,4.5rem)] font-normal">
-          {wedding.shortNames}
+          Ailyn Grace
         </strong>
         <span className="text-[0.65rem] tracking-[0.35em] text-[#dfbcb3]">
           DECEMBER 30, 2026

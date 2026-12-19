@@ -12,7 +12,7 @@ export function DressCode() {
         <p className="font-display m-0 text-2xl italic">
           Classy but Comfortable
         </p>
-        <span className={rule} aria-hidden="true" />
+        <span className={`${rule} rule-grow`} aria-hidden="true" />
         <p className="mb-3 text-[0.65rem] font-bold tracking-[0.25em] text-[#997973]">
           WEDDING MOTIF
         </p>

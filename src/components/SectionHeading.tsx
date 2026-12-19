@@ -17,7 +17,10 @@ export function SectionHeading({ overline, title, inverse = false }: Props) {
       >
         {title}
       </h2>
-      <span className="block text-[1.15rem] text-gold" aria-hidden="true">
+      <span
+        className="flourish block text-[1.15rem] text-gold"
+        aria-hidden="true"
+      >
         ✦
       </span>
     </div>
